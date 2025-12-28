@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milkeyway - Premium Dairy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="logo">
+            <i class="fa-solid fa-cow"></i> Milkeyway
+        </div>
+        <div class="nav-links">
+            <a href="#" id="nav-home" class="active">Home</a>
+            <a href="#" id="nav-orders">Orders</a>
+            <a href="#" id="nav-contact">Contact</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- PAGE: HOME -->
+        <div id="home-page" class="page-section active">
+            <section class="hero">
+                <div class="hero-content">
+                    <span class="badge">Fresh from Farm</span>
+                    <h1>Nature's Purest <span class="highlight">Delight</span></h1>
+                    <p>Experience the richness of 100% organic, farm-fresh milk delivered straight to your doorstep
+                        every
+                        morning.</p>
+                    <button class="btn-primary" id="start-btn-home">Order Now <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                    <!-- Additional Order button for home focus -->
+                </div>
+                <div class="hero-visual">
+                    <div class="milk-bottle-container">
+                        <div class="bottle-shadow"></div>
+                        <!-- Multiple Bottles -->
+                        <img src="milkeyway_bottle.png" alt="Fresh Milk Bottle" class="bottle-img main-bottle">
+                        <img src="milkeyway_bottle.png" alt="Fresh Milk Bottle" class="bottle-img float-bottle-1">
+                        <img src="milkeyway_bottle.png" alt="Fresh Milk Bottle" class="bottle-img float-bottle-2">
+
+                        <div class="floating-card card-1">
+                            <i class="fa-solid fa-check-circle"></i> 100% Organic
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: ORDERS (New) -->
+        <div id="orders-page" class="page-section hidden">
+            <div class="page-header">
+                <h2>Your Orders</h2>
+                <p>Track your previous deliveries</p>
+            </div>
+            <div id="orders-full-list" class="orders-list-full">
+                <!-- Orders injected here -->
+            </div>
+        </div>
+
+        <!-- PAGE: CONTACT (New dedicated view) -->
+        <div id="contact-page" class="page-section hidden">
+            <section class="contact-section">
+                <div class="contact-container glass-card key-contact">
+                    <h2>Get in Touch</h2>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <a href="tel:+917207161505">+91 7207161505</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <a href="mailto:milkeywayforu@gmail.com">milkeywayforu@gmail.com</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE: BOOKING (Was Step 1/2 hidden) -->
+        <div id="booking-page" class="page-section hidden">
+            <section class="booking-section">
+                <div class="booking-card glass-card">
+                    <button class="back-btn-nav" id="back-to-home-from-booking"><i class="fa-solid fa-xmark"></i>
+                        Close</button>
+                    <div class="step-indicator">
+                        <div class="step active" data-step="1">1</div>
+                        <div class="line"></div>
+                        <div class="step" data-step="2">2</div>
+                    </div>
+
+                    <!-- Step 1: Quantity -->
+                    <div class="form-step active" id="step-1">
+                        <h2>Select Quantity</h2>
+                        <p class="subtitle">Choose how much goodness you need.</p>
+
+                        <div class="quantity-options">
+                            <div class="qty-card" data-value="0.5">
+                                <div class="icon"><i class="fa-solid fa-bottle-water"></i></div>
+                                <h3>0.5 Litre</h3>
+                                <p class="price">₹45</p>
+                            </div>
+                            <div class="qty-card selected" data-value="1">
+                                <div class="icon"><i class="fa-solid fa-wine-bottle"></i></div>
+                                <h3>1 Litre</h3>
+                                <p class="price">₹85</p>
+                            </div>
+                            <div class="qty-card custom-trigger" id="custom-qty-btn">
+                                <div class="icon"><i class="fa-solid fa-bucket"></i></div>
+                                <h3>Custom</h3>
+                                <p class="price" id="custom-price-display">Let's talk</p>
+                            </div>
+                        </div>
+
+                        <div class="custom-input-container hidden" id="custom-input-group">
+                            <label>Enter Quantity (Litres)</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="custom-qty-input" min="1.5" step="0.5" placeholder="e.g. 2.5">
+                                <span>L</span>
+                            </div>
+                        </div>
+
+                        <div class="price-summary">
+                            <span>Total Estimate</span>
+                            <h2 id="total-price">₹85</h2>
+                        </div>
+
+                        <button class="btn-primary full-width" id="next-to-details">Continue <i
+                                class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+
+                    <!-- Step 2: Details -->
+                    <div class="form-step" id="step-2">
+                        <button class="back-btn" id="back-to-qty"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                        <h2>Your Details</h2>
+                        <p class="subtitle">Where should we deliver?</p>
+
+                        <form id="booking-form">
+                            <div class="form-group">
+                                <label><i class="fa-regular fa-user"></i> Full Name</label>
+                                <input type="text" id="name" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-phone"></i> Mobile Number</label>
+                                <input type="tel" id="mobile" required placeholder="98765 43210">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-solid fa-map-location-dot"></i> Delivery Address</label>
+                                <div class="location-group">
+                                    <textarea id="address" rows="2" placeholder="Street, Landmark, City"
+                                        required></textarea>
+                                    <button type="button" id="check-location-btn" class="btn-secondary">
+                                        <i class="fa-solid fa-location-crosshairs"></i> Check Availability
+                                    </button>
+                                </div>
+                                <p id="location-msg" class="msg-text"></p>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fa-regular fa-envelope"></i> Email Address</label>
+                                <input type="email" id="email" required placeholder="john@example.com">
+                            </div>
+
+                            <div class="order-summary-mini">
+                                <div class="row">
+                                    <span>Quantity</span>
+                                    <span id="summary-qty">1 L</span>
+                                </div>
+                                <div class="row total">
+                                    <span>To Pay</span>
+                                    <span id="summary-price">₹85</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary full-width">Confirm Order <i
+                                    class="fa-solid fa-check"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal glass-card">
+            <div class="success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h2>Order Placed!</h2>
+            <p>Thank you, <span id="user-name-display">User</span>! Your milk is on the way.</p>
+            <p class="order-id">Order #<span id="order-id-display">1234</span></p>
+            <button class="btn-primary" id="close-modal">Done</button>
+        </div>
+    </div>
+
+    <!-- Payment Selection Modal -->
+    <div class="modal-overlay" id="payment-modal">
+        <div class="modal glass-card payment-modal-content">
+            <div class="modal-header">
+                <h2>Select Payment Method</h2>
+                <button class="close-btn-icon" id="close-payment-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="subtitle">Choose how you'd like to pay</p>
+
+            <div class="payment-options">
+                <div class="payment-option" data-method="UPI">
+                    <div class="icon"><i class="fa-brands fa-google-pay"></i></div>
+                    <div class="details">
+                        <h3>UPI</h3>
+                        <p>Google Pay, PhonePe, Paytm</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+                </div>
+
+                <div class="payment-option" data-method="Card">
+                    <div class="icon"><i class="fa-regular fa-credit-card"></i></div>
+                    <div class="details">
+                        <h3>Card</h3>
+                        <p>Credit & Debit Cards</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+                </div>
+
+                <div class="payment-option" data-method="COD">
+                    <div class="icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+                    <div class="details">
+                        <h3>Cash on Delivery</h3>
+                        <p>Pay when you receive</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right arrow"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Modal Removed (Replaced by Orders Page) -->
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>
